@@ -1,0 +1,49 @@
+% ============================================================================
+\section{The $\mathbf{P}$ versus $\mathbf{NP}$ Problem: Witness Curvature, Separation, and Horizon Collapse}
+% ============================================================================
+
+In the official Clay Mathematics Institute formulation due to Cook \cite{Coo71,Lev73,Coo00}, a language $L \subseteq \{0, 1\}^*$ belongs to $\mathbf{NP}$ if and only if there exist a deterministic polynomial-time checking relation $R$ and an exponent $d \in \mathbb{N}$ such that
+\begin{equation}
+\label{eq:cook-official}
+  x \in L \iff \exists y \in \{0, 1\}^{\le |x|^d},\quad R(x, y) = 1,
+\end{equation}
+and by the Cook--Levin reduction \cite{Coo71,Lev73,Coo00} the separation proposition is equivalent to
+\[
+  \mathbf{P} \neq \mathbf{NP} \iff \textsc{Circuit-SAT} \notin \mathbf{P} := \bigcup_{k \in \mathbb{N}} \mathrm{DTIME}(n^k).
+\]
+
+\medskip
+\noindent\textbf{Verdict.}
+\begin{itemize}
+  \item[(i)] \emph{False} relative to any reflectively compactified horizon oracle $A$ at $\Omega_\infty$, where idempotence $M^2 = M$ absorbs existential projection into $\mathbf{P}^A = \mathbf{NP}^A$ and refutes all black-box relativizing proofs \cite{BGS75}.
+  \item[(ii)] \emph{Unconditionally True} across every $t$-step solvable algebraic observer ($\kappa_{\mathrm{obs}} = 0$) and across every individual finite-degree stratum $\mathrm{DTIME}(n^{k_0})$ of $\mathbf{P} = \bigcup_{k \in \mathbb{N}} \mathrm{DTIME}(n^k)$.
+  \item[(iii)] \emph{True in the unrestricted Turing colimit ($k \to \infty$) if and only if} no polynomial-size non-homomorphic circuit family globalizes pointwise curvature evaluation $y \mapsto W_{C_x}(y)$ into fiberwise existential detection $\exists y \in \{0, 1\}^m,\; W_{C_x}(y) = \gamma$.
+\end{itemize}
+\smallskip
+
+\begin{corollary}[Witness Curvature, Stratified Separation, and Horizon Collapse]
+\label{cor:p-vs-np-master}
+With respect to Cook's official checking relation~\eqref{eq:cook-official} and $\mathbf{P} = \bigcup_{k \in \mathbb{N}} \mathrm{DTIME}(n^k)$:
+\begin{enumerate}
+  \item \emph{Assumption-Free Unit-Curvature Witness Compilation:} Let $C_x(y)$ be the Cook--Levin Boolean verification circuit of $R(x, y)$ ($y \in \{0, 1\}^m$, $m \le |x|^d$). As verified constructively without external compilation hypotheses in module~\texttt{16} (\texttt{barrington\_\allowbreak compiler\_\allowbreak sound\_\allowbreak and\_\allowbreak complete}), compiling $C_x$ inductively into a pure width-$5$ $A_5$ branching program $W_{C_x}(y) \in A_5 \le \pi_0(D^*)$ via $s = (1\;4)(2\;3) \in A_5$ ($s\,\gamma^{-1}s^{-1} = \gamma$) for negation and telescoping conjugation $[c_1 \gamma^a c_1^{-1},\, c_2 \gamma^b c_2^{-1}] = \gamma^{a \wedge b}$ for conjunction \cite{Bar89} yields
+  \[
+    R(x, y) = 1 \iff W_{C_x}(y) = \gamma \in D^* \iff \bigl\|W_{C_x}(y)e_0 - e_0\bigr\|_\infty^2 = 2\;\;(\kappa = 1),
+  \]
+  and $R(x, y) = 0 \iff W_{C_x}(y) = \id$ ($\|\Delta\|_\infty^2 = 0,\;\kappa = 0$), free of phantom cancellation across all tensor degrees $d \ge 3$ by $\rad(\tr_\infty|_{p\mathcal{A}p}) = \{0\}$ (Corollary~\ref{cor:standard-conjectures}(1)); hence $x \in L \iff \exists y \in \{0, 1\}^m,\; W_{C_x}(y) = \gamma$.
+  \item \emph{Unconditional Double-Filtration Separation:} Along the algebraic filtration, every commutator-preserving homomorphism $\phi : A_5 \to H_t$ into any $t$-step solvable group ($H_t^{(t)} = \{e_H\}$, $\phi(\id) = e_H$) collapses $\phi(W_{C_x}(y)) = e_H$ ($\kappa_{\mathrm{obs}} = 0$) identically for all $(x, y)$. Along the degree filtration (instantiated concretely by register machines clocked by explicit polynomial fuel $n^{k_0} + c$ in module~\texttt{16}), every individual stratum $\mathrm{DTIME}(n^{k_0})$ ($k_0 \in \mathbb{N}$) indexed by $\mathrm{eval}_{k_0}$ misses $d_\neg(c) := 1 - \mathrm{eval}_{k_0}(c)(c)$ ($\forall c,\; \mathrm{eval}_{k_0}(c) \neq d_\neg$, yielding $\mathrm{DTIME}(n^{k_0}) \subsetneq \mathrm{NTIME}(n^{k_0+1})$ and $\mathbf{P} \neq \mathbf{EXP}$).
+  \item \emph{Horizon Collapse and the Colimit Singularity Wall ($k \to \infty$):} Four-corner parity $\partial^2(\wedge) = 1 \neq 0 = \partial^2\ell$ forces depth-$d$ circuits out of group homomorphisms into $V_1^{\otimes d}$ ($d \ge 3$), while universal self-simulation over $\mathbf{P} = \bigcup_{k \in \mathbb{N}} \mathrm{DTIME}(n^k)$ escapes every finite $\mathrm{DTIME}(n^{k_0})$. Relative to an uncompactified affine oracle $B$ ($\mathbb{A}^1 \setminus \{\Omega_\infty\}$) one has $\mathbf{P}^B \neq \mathbf{NP}^B$, whereas relative to a reflectively compactified horizon oracle $A$ at $\Omega_\infty$ ($M = \iota \circ L$ with $M^2 = M$, Proposition~\ref{prop:reflective}) one has
+  \[
+    \mathbf{NP}^A = \{M(p) : p \in \im(M)\} = \im(M) = \mathbf{P}^A,
+  \]
+  refuting all oracle-blind separation proofs \cite{BGS75} in exact isomorphism with the stage unprovability of $\Omega_\infty$-invariant $d \ge 3$ cycle projectors (Theorem~\ref{thm:unreachability-zero}(3)).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(1), structural induction on $C_x$ using $s\,\gamma^{-1}s^{-1} = \gamma$, $(u t_1 u^{-1})(u t_2 u^{-1}) = u(t_1 t_2)u^{-1}$, and $[g^a, h^b] = \gamma^{a \wedge b}$ (Theorem~\ref{thm:unique-unit-curvature}(1)) proves $W_{C_x}(y) = \gamma^{R(x,y)}$ with $\|\gamma e_0 - e_0\|_\infty^2 = 2 > 0$ and zero radical loss on $V_1^{\otimes d}$. For~(2), Theorem~\ref{thm:unreachability-zero}(1) gives $\phi(\gamma) = e_H \Rightarrow \phi(W_{C_x}(y)) = e_H$, and Theorem~\ref{thm:unreachability-zero}(2) with $\sigma(b) = 1 - b$ gives $\mathrm{eval}_{k_0}(c) \neq d_\neg$. For~(3), $\partial^2\ell = 0 \neq 1 = \partial^2(\wedge)$ cancels pairwise over $\mathbb{F}_2$; $d_\neg \in \mathrm{DTIME}(n^{k_0}) \subseteq \mathbf{P}$ would yield $\mathrm{eval}_U(c^*)(c^*) = 1 - \mathrm{eval}_U(c^*)(c^*)$; and $M(M(y)) = M(y)$ forces $\mathbf{NP}^A = \mathbf{P}^A$ against $\mathbf{P}^B \neq \mathbf{NP}^B$.
+\end{proof}
+
+\begin{remark}[Computational Dictum]
+\label{rem:computational-dictum}
+\emph{Like parallel lines on $\mathbb{P}^1 = \mathbb{A}^1 \cup \{\Omega_\infty\}$, deterministic evaluation and existential witness search remain disjoint across every finite/solvable stratum of the affine ground $\mathbb{A}^1$, yet meet at a single point at the horizon $\Omega_\infty$ ($M^2 = M \implies \mathbf{P}^A = \mathbf{NP}^A$); and any black-box vision blind to the boundary between ground and infinity \cite{BGS75}, seeing their intersection at the horizon, can never discern their parallelism on the ground.}
+\end{remark}

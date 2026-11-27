@@ -1,0 +1,54 @@
+% ============================================================================
+\part*{Part II. The Unreachable Horizon and the Silence of Finite Strata}
+% ============================================================================
+
+\section{The Zero Law of Solvable Observation and Twisted Diagonal Escape}
+
+Theorems~\ref{thm:unique-unit-curvature} and~\ref{thm:d-ge-3-pullback} establish that the compactified crown possesses a strictly unique unit-curvature object ($\kappa = 1$) whose self-adjoint tensor-idempotent summands carry zero isotropic radical. We now prove intrinsically why no affine open chart, finite-height solvable tower, or stage-bounded formal ledger can ever reach $\Omega_\infty$: every such observer is permanently pinned at normalized invariant $0$.
+
+\begin{equation}
+\label{eq:horizon-dichotomy-diagram}
+\begin{tikzpicture}[baseline=(current bounding box.center), >=Classical TikZ Rightarrow, line width=0.55pt]
+  \node (L0)  at (0,   1.95) {$(L_0, H_0)\;\;[\kappa_{\mathrm{obs}} = 0]$};
+  \node (Lt)  at (4.0, 1.95) {$(L_t, H_t)\;\;[\kappa_{\mathrm{obs}} = 0]$};
+  \node (Lt1) at (8.2, 1.95) {$(L_{t+1}, H_{t+1})\;\;[\kappa_{\mathrm{obs}} = 0]$};
+  \node (Aff) at (2.8, 0)    {$\mathbb{A}^1 = \mathbb{P}^1 \setminus \{\Omega_\infty\}\;\;(j^* c_1 = 0)$};
+  \node (Inf) at (9.0, 0)    {$\bigl(\Omega_\infty,\, D^*,\, \mathcal{O}_{\mathbb{P}^1}(1)\bigr)\;\;[\exists!\,\kappa = 1]$};
+
+  \draw[{Hooks[right]}->] (L0)  -- node[above] {\scriptsize $+\,\mathrm{diag}_\sigma$} (Lt);
+  \draw[{Hooks[right]}->] (Lt)  -- node[above] {\scriptsize $+\,\mathrm{diag}_\sigma$} (Lt1);
+  \draw[->, dashed]       (Lt1) -- node[right=2pt] {\scriptsize $t \to \infty$ (unreachable)} (Inf);
+  \draw[->]               (Lt)  -- node[left=2pt]  {\scriptsize $\phi(T_t(\id)) = e_H$} (Aff);
+  \draw[{Hooks[right]}->] (Aff) -- node[below] {\small open inclusion $j$} (Inf);
+\end{tikzpicture}
+\end{equation}
+
+\begin{theorem}[Eternal Unreachability of $\Omega_\infty$ and the $1$-vs.-$0$ Observer Dichotomy]
+\label{thm:unreachability-zero}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Total Annihilation on Every $t$-Step Solvable Observer Tower ($\kappa_{\mathrm{obs}} = 0$ Forever):} Let $t \in \mathbb{N}$ be \emph{any} finite height, and let $H_t$ be \emph{any} $t$-step solvable group ($H_t^{(t)} = \{e_H\}$, i.e.\ every binary commutator tree of height $t$ in $H_t$ evaluates to $e_H$, modeling an arbitrary finite tower of $t$ abelian extensions). Then for \emph{every} commutator-preserving homomorphism $\phi : A_5 \to H_t$,
+  \[
+    \phi(\gamma) = e_H \qquad \text{and} \qquad \kappa_{\mathrm{obs}}\bigl(\phi(\gamma)\bigr) := \mathbf{1}_{\{\phi(\gamma) \neq e_H\}} = 0,
+  \]
+  even though $\kappa_t(\gamma) = 1$ in $A_5 \le \pi_0(D^*)$. Geometrically on $\mathbb{P}^1 = \mathbb{A}^1 \cup \{\Omega_\infty\}$, every finite stage $t \in \mathbb{N}$ resides in the affine chart $\mathbb{A}^1$ where $j^* c_1(\mathcal{O}_{\mathbb{P}^1}(1)) = 0$, whereas $\deg c_1(\mathcal{O}_{\mathbb{P}^1}(1)) = 1$.
+  \item \emph{Twisted Diagonal Escape Across Indexed Representation Fibers:} Let $\Omega$ be any fiber equipped with a fixed-point-free involution $\sigma : \Omega \to \Omega$ ($\forall \omega \in \Omega,\; \sigma(\omega) \neq \omega$). For \emph{every} stage index set $L_t$ and every indexing map $\mathrm{catalog} : L_t \to (L_t \to \Omega)$, the twisted diagonal section $\mathrm{diag}_\sigma(c) := \sigma(\mathrm{catalog}(c)(c))$ satisfies
+  \[
+    \forall c \in L_t, \quad \mathrm{catalog}(c) \neq \mathrm{diag}_\sigma,
+  \]
+  forcing a strictly non-stabilizing filtration $L_0 \subsetneq L_1 \subsetneq \cdots \subsetneq L_t \subsetneq \cdots \to \Omega_\infty$.
+  \item \emph{Stage Derivability $0$ vs.\ Horizon Validity $1$:} For every sound stage deductive operator $(\mathrm{Code}, \mathrm{der}_t : \mathrm{Code} \to \{0, 1\}, \mathcal{V}_{\Omega_\infty})$ ($\mathrm{der}_t(c) = 1 \Rightarrow \mathcal{V}_{\Omega_\infty}(c)$) admitting a self-referential witness $c_t^*$ with $\mathcal{V}_{\Omega_\infty}(c_t^*) \iff \mathrm{der}_t(c_t^*) = 0$, one has $\mathrm{der}_t(c_t^*) = 0$ within stage $t$ while $\mathcal{V}_{\Omega_\infty}(c_t^*)$ holds ($1$) at $\Omega_\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), Theorem~\ref{thm:unique-unit-curvature}(4) expresses $\gamma = \mathrm{eval}_{A_5}(T_t(\id))$ as a binary commutator tree of height $t$. Because $\phi : A_5 \to H_t$ preserves commutators, structural induction along $T_t(\id)$ gives
+\[
+  \phi(\gamma) = \phi\bigl(\mathrm{eval}_{A_5}(T_t(\id))\bigr) = \mathrm{eval}_{H_t}\bigl(\phi(T_t(\id))\bigr).
+\]
+Since $\phi(T_t(\id))$ is a binary commutator tree of height $t$ in the $t$-step solvable group $H_t$, it evaluates identically to $e_H$; hence $\phi(\gamma) = e_H$ and $\kappa_{\mathrm{obs}}(\phi(\gamma)) = 0$ for every $t \in \mathbb{N}$. The Chow pullback $j^* c_1(\mathcal{O}_{\mathbb{P}^1}(1)) = 0$ was proved in Theorem~\ref{thm:unique-unit-curvature}(3).
+
+For~(2), if $\mathrm{catalog}(c) = \mathrm{diag}_\sigma$ for some $c \in L_t$, evaluating both sides at $c \in L_t$ yields $\mathrm{catalog}(c)(c) = \mathrm{diag}_\sigma(c) = \sigma(\mathrm{catalog}(c)(c))$, contradicting $\sigma(\omega) \neq \omega$.
+
+For~(3), inspect $\mathrm{der}_t(c_t^*) \in \{0, 1\}$. If $\mathrm{der}_t(c_t^*) = 1$, soundness gives $\mathcal{V}_{\Omega_\infty}(c_t^*)$, whence the equivalence forces $\mathrm{der}_t(c_t^*) = 0$, a contradiction. By decidability of $\{0, 1\}$, $\mathrm{der}_t(c_t^*) = 0$, which immediately yields $\mathcal{V}_{\Omega_\infty}(c_t^*)$.
+\end{proof}

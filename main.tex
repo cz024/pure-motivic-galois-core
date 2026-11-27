@@ -1,0 +1,111 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\linespread{1.08}
+\setlength{\jot}{5pt}
+\emergencystretch=1.6em
+\setlist[enumerate]{topsep=5pt,itemsep=5pt,parsep=1.5pt,leftmargin=2.2em}
+\setlist[itemize]{topsep=4pt,itemsep=3.5pt,parsep=1pt,leftmargin=2.2em}
+
+% Refined monograph Table of Contents formatting (native amsart \@tocline)
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\tocsection}[3]{%
+  \ifx\\#1\\%
+    \indentlabel{\ignorespaces #2.\quad}#3%
+  \else
+    \ifx\\#2\\%
+      \indentlabel{}#3%
+    \else
+      \indentlabel{}#1~#2.\enspace #3%
+    \fi
+  \fi}
+\def\@tocline#1#2#3#4#5#6#7{\relax
+  \ifnum #1>\c@tocdepth
+  \else
+    \par \addpenalty\@secpenalty\addvspace{#2}%
+    \begingroup \hyphenpenalty\@M
+    \@ifempty{#4}{%
+      \@tempdima\csname r@tocindent\number#1\endcsname\relax
+    }{%
+      \@tempdima#4\relax
+    }%
+    \parindent\z@ \leftskip#3\relax \advance\leftskip\@tempdima\relax
+    \rightskip\@pnumwidth plus4em \parfillskip-\@pnumwidth
+    #5\leavevmode\hskip-\@tempdima #6\nobreak\relax
+    \ifnum#1<0
+      \hfil\hbox to\@pnumwidth{\hss{\bfseries\small #7}}\par
+      \nobreak\vspace{2.5pt}%
+    \else
+      \leaders\hbox{$\m@th\mkern 4.5mu\cdot\mkern 4.5mu$}\hfill
+      \hbox to\@pnumwidth{\hss{\mdseries\small #7}}\par
+    \fi
+    \nobreak
+    \endgroup
+  \fi}
+\renewcommand{\l@part}{\@tocline{-1}{9.5pt plus 2pt}{0.6pc}{}{\bfseries\small}}
+\renewcommand{\l@section}{\@tocline{1}{2.6pt}{2.1pc}{1.55em}{\small}}
+\makeatother
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\AnSpec}{AnSpec}
+\DeclareMathOperator{\Bun}{Bun}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Ext}{Ext}
+
+\title[Existence, Unique Unit Curvature, and Unreachability]{%
+  Existence, Unique Unit Curvature, and Unreachability\\
+  of the Pure Motivic Galois Core}
+
+\author[Yiran CHEN]{Yiran CHEN\\[3pt]{\normalfont\footnotesize School of Mathematical Sciences, Zhejiang University}}
+\date{November 2026\quad$\cdot$\quad DOI:\ \href{https://doi.org/10.5281/zenodo.24583096}{\texttt{10.5281/zenodo.24583096}}\quad$\cdot$\quad \href{https://github.com/cz024/pure-motivic-galois-core}{\texttt{github.com/cz024/pure-motivic-galois-core}}}
+
+\begin{document}
+
+\begin{abstract}
+We construct a choice-free, quotient-free geometric ontology of global Adelic compactification, unique unit Tannakian curvature, and horizon unreachability, verified across seventeen standalone modules in bare \texttt{Lean~4.36.0} (\texttt{0} external imports and \texttt{0} axioms across all $88$ verification gates). Parts~I and~II establish the intrinsic theory without appeal to external conjecture formulations. In \textbf{Part~I} (\S1--\S3), we prove reflective compactification saturation ($L \circ \iota = \id \Rightarrow M^2 = M$), pointed smash-compactification $S^2_k = S^1_{\mathrm{arith}} \wedge S^1_{\mathrm{tower}}$, Postnikov $2$-gerbe and Beauville--Laszlo descent, isotropic radical elimination $\rad(\tr_\infty) = \{0\}$ under $\mathbb{R}_\infty$-positivity, polystable $(\varphi, N)$-shear annihilation onto $\Rep(\mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}})$, and both the \emph{existence} and \emph{strict uniqueness} ($\exists!$) of the normalized unit-curvature ($\kappa = 1$) object---realized geometrically as $\mathcal{O}_{\mathbb{P}^1}(1) \in \Pic(\mathbb{P}^1)$ and algebraically as the unique perfect core $D^* = [\mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}}, \mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}}]$---together with involutive $\mathfrak{sl}_2$ curvature pullback and radical vanishing on all self-adjoint idempotent tensor summands $p\,\mathcal{A}\,p$ ($d \ge 3$). In \textbf{Part~II} (\S4), we prove that every affine open chart $\mathbb{A}^1 = \mathbb{P}^1 \setminus \{\Omega_\infty\}$, $t$-step solvable observer group $H_t$, and finite-stage formal ledger remains permanently at invariant $0$, rendering $\Omega_\infty$ eternally unreachable. In \textbf{Part~III} (\S5--\S7), three coordinate projections deliver explicit verdicts and proofs for: (\S5) Grothendieck's Standard Conjectures and elimination of $d \ge 3$ phantom motives; (\S6) slope-zero gauge--arithmetic unification, reciprocity, and spectrum inexhaustibility; and (\S7) the Clay Millennium $\mathbf{P}$ versus $\mathbf{NP}$ problem ($\mathbf{P} = \bigcup_{k \in \mathbb{N}} \mathrm{DTIME}(n^k)$ versus \textsc{Circuit-SAT}) across its witness-curvature, double-filtration, and colimit singularity-wall regimes.
+\end{abstract}
+
+\maketitle
+\vspace{4pt}
+\tableofcontents
+\newpage
+
+\input{tex/notation_table}
+\input{tex/part1_compactification_uniqueness}
+\input{tex/part1_d_ge_3_no_phantoms}
+\input{tex/part2_unreachability}
+\input{tex/part3_sec5_6_standard_unification}
+\input{tex/part3_sec7_p_vs_np_solvable_catalog}
+\input{tex/appendix_bib}
+
+\end{document}

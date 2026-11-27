@@ -1,0 +1,26 @@
+name: Lean 4 Zero-Axiom Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  zero-axiom-audit:
+    name: Bare Lean 4.36.0 Audit (17 Modules, 88 Gates, 0 Axioms)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Run Zero-Axiom Kernel Audit across all 17 modules
+        run: |
+          chmod +x ./verify_all.sh
+          ./verify_all.sh --lean-only

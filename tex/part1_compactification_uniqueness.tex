@@ -1,0 +1,123 @@
+% ============================================================================
+\part*{Part I. The Geometry of Compactification and the Only Unit-Curvature Crown}
+% ============================================================================
+
+\section{Smash-Compactification, Hecke Correspondences, and Global Descent}
+
+Let $X_{\mathrm{FF},p} = Y_{\mathrm{FF},p}/\varphi^{\mathbb{Z}}$ denote the local Fargues--Fontaine curve \cite{FF18} and $\Bun_G(X_{\mathrm{FF},p})$ the stack of $G$-bundles \cite{FS21}. Globally over $\mathbb{Z}$, gluing non-Archimedean fibers to an Archimedean boundary at $v = \infty$ in the spirit of Arakelov \cite{Ara74}, Durov \cite{Dur07}, and condensed analytic geometry \cite{CS19} confronts the solidification identity $\mathbb{R}_{\blacksquare} = 0$. We formulate an axiom-free compactification $\mathfrak{X}_{\mathbb{A}}$ via reflective localization, pointed smash products, and a positive-definite involutive trace at $\mathbb{R}_\infty$.
+
+\begin{proposition}[Reflective Compactification Pullback Saturation]
+\label{prop:reflective}
+Let $\iota : \mathcal{C}_{\mathrm{comp}} \hookrightarrow \mathcal{C}$ be an embedding equipped with a left reflector $L : \mathcal{C} \to \mathcal{C}_{\mathrm{comp}}$ satisfying $L(\iota(X)) = X$ for all $X \in \mathcal{C}_{\mathrm{comp}}$ \cite{GZ67,Lur09}. Then the compactification monad $M := \iota \circ L : \mathcal{C} \to \mathcal{C}$ satisfies $M(M(Y)) = M(Y)$ identically for every $Y \in \mathcal{C}$.
+\end{proposition}
+
+\begin{proof}
+Setting $X := L(Y) \in \mathcal{C}_{\mathrm{comp}}$ and applying $L(\iota(X)) = X$ yields $M(M(Y)) = \iota(L(\iota(L(Y)))) = \iota(L(Y)) = M(Y)$.
+\end{proof}
+
+\begin{definition}[Pointed Smash-Compactification and Maslov--Tropical Hecke Operator]
+\label{def:smash-hecke}
+For pointed horizon circles $(S^1_{\mathrm{arith}}, \infty_{\mathrm{arith}})$ and $(S^1_{\mathrm{tower}}, \infty_{\mathrm{tower}})$, the pointed smash sphere at stratum $k \in \mathbb{N}$ is
+\[
+  S^2_k := \bigl(S^1_{\mathrm{arith}} \times S^1_{\mathrm{tower}}\bigr) \big/
+  \bigl((S^1_{\mathrm{arith}} \times \{\infty_{\mathrm{tower}}\}) \cup (\{\infty_{\mathrm{arith}}\} \times S^1_{\mathrm{tower}})\bigr),
+\]
+identifying horizontal place divergence and vertical $\varphi^{\mathbb{Z}}$-scale divergence at a single crown pole $\Omega_\infty = [1:0]_k$. Along a correspondence $Z \subset \mathfrak{X}_{\mathbb{A}} \times \mathfrak{X}_{\mathbb{A}}$ with projections $\pi_{\mathrm{quot}}, \pi_{\mathrm{lift}}$ and coset weight $M_{\mathrm{coset}} \in \mathbb{N}$, the pull-push Hecke operator $T_{\mathcal{H}} = (\pi_{\mathrm{lift}})_! \pi_{\mathrm{quot}}^*$ acts on $(F, d_{\mathrm{raw}}, d_{\mathrm{quot}}) \in \mathbb{N}^3$ by
+\[
+  (T_{\mathcal{H}}\mathcal{J})(F, M_{\mathrm{coset}}, d_{\mathrm{raw}}, d_{\mathrm{quot}})
+  := \min\bigl(F\, d_{\mathrm{raw}},\; M_{\mathrm{coset}} + F\, d_{\mathrm{quot}}\bigr),
+\]
+inducing the commutative state transition
+\begin{equation}
+\label{eq:hecke-state-diagram}
+\begin{tikzpicture}[baseline=(current bounding box.center), >=Classical TikZ Rightarrow, line width=0.55pt]
+  \node (At)   at (0, 2.2)    {$A_t$};
+  \node (At1)  at (7.6, 2.2)  {$A_{t+1} = H^0(\mathfrak{X}_{\mathbb{A}}, \mathcal{E}_{t+1})^{\varphi = \id}$};
+  \node (Kf)   at (-3.4, 0)   {$K^\flat$};
+  \node (Bun0) at (0, 0)      {$\Bun_G(X_{\mathrm{FF}}) \times \mathfrak{X}_{\mathbb{A}}$};
+  \node (Bun1) at (7.6, 0)    {$\Bun_G^{\mu = 0}(X_{\mathrm{FF}}) \times \mathfrak{X}_{\mathbb{A}}$};
+
+  \draw[->, dashed] (At) -- node[above] {\small $\mathcal{E}_{\mathrm{alg}} = H^0 \circ T_{\mathcal{H}} \circ \Spec_{\mathrm{FF}}$} (At1);
+  \draw[->] (Kf) -- node[above] {\small $W(-)/\varphi^{\mathbb{Z}}$} (Bun0);
+  \draw[->] (Bun0) -- node[below] {\small $T_{\mathcal{H}} = (\pi_{\mathrm{lift}})_! \pi_{\mathrm{quot}}^*$} (Bun1);
+  \draw[->] ([xshift=-3pt]At.south) -- node[left] {\small $\Spec_{\mathrm{FF}}$} ([xshift=-3pt]Bun0.north);
+  \draw[<-, dotted] ([xshift=3pt]At.south) -- node[right] {\scriptsize $\dashv$} ([xshift=3pt]Bun0.north);
+  \draw[->] ([xshift=-3pt]Bun1.north) -- node[left] {\small $H^0(\mathfrak{X}_{\mathbb{A}}, -)$} ([xshift=-3pt]At1.south);
+  \draw[->, dashed] ([xshift=3pt]At1.south) -- ([xshift=3pt]Bun1.north);
+\end{tikzpicture}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Iteration Collapse, Witt Carry Commutator, and Global Gerbe Descent]
+\label{prop:foundations}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Hecke Variation and Iteration Collapse:} For $d_{\mathrm{core}} \le d_{\mathrm{raw}}$ in $\mathbb{N}$,
+  \[
+    (F\, d_{\mathrm{raw}} - F\, d_{\mathrm{core}}) + \bigl(F\, d_{\mathrm{core}} - \min(F\, d_{\mathrm{core}},\, M + F)\bigr)
+    = F\, d_{\mathrm{raw}} - \min(F\, d_{\mathrm{core}},\, M + F).
+  \]
+  For Peano iteration $I_0(f,s) = s$, $I_{n+1}(f,s) = I_n(f,f(s))$, one has $f^2 = f \Rightarrow I_{k+1}(f,s) = f(s)$, $f^3 = f^2 \Rightarrow I_{k+2}(f,s) = f^2(s)$, and $I_{2n}(f,s) = I_n(f \circ f, s)$.
+  \item \emph{Level-$3$ $2$-Typical Witt Carry Awakening:} On $\mathbb{Z}/2^w\mathbb{Z}$, the maps $\Phi_{\mathrm{add}}(x) = 3x \bmod 2^w$ and $\Phi_{\mathrm{xor}}(x) = x \oplus (x \ll 1)$ have group commutator $\gamma_2 = [\Phi_{\mathrm{add}}^{-1}, \Phi_{\mathrm{xor}}^{-1}] = \id$ for $w \in \{1, 2\}$, whereas at $w = 3$ ($\mathbb{Z}/8\mathbb{Z}$), $\gamma_2(1) = 5 \neq 1$.
+  \item \emph{Postnikov $2$-Gerbe, Bockstein $\mathbb{Z}[1/2]$-Localization, Beauville--Laszlo, and Reciprocity \cite{BL95,Lur09,Tat63}:} On $3$- and $4$-fold covers over an abelian group $A$, $\delta^1 \circ \delta^0 = 0$ and $(\delta^2 \delta^1 w)_{0123} = 0$; the mod-$2$ Bockstein obstruction $\partial(a,b) = (a+b) \bmod 2$ vanishes unconditionally after $\times 2$ base change to $\mathbb{Z}[1/2]$; idempotents $e^2 = e$ glue local sections via $e s_1 + (1-e)s_2$; and $\mathrm{inv}_\infty := \mathrm{inv}_2 + \mathrm{inv}_p \bmod 2$ enforces $\mathrm{inv}_2 + \mathrm{inv}_p + \mathrm{inv}_\infty \equiv 0 \pmod 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~(1), setting $C = \min(B, M+F) \le B = F d_{\mathrm{core}} \le A = F d_{\mathrm{raw}}$ gives $((A - B) + (B - C)) + C = A = (A - C) + C$, cancelling $+C$; the iteration identities follow by induction on $k$ and $n$. In~(2), $x + 2x = (x \oplus 2x) + 2(x \mathbin{\&} 2x)$; for $w \le 2$, $2(x \mathbin{\&} 2x) \equiv 0 \pmod{2^w}$ so $\Phi_{\mathrm{add}} = \Phi_{\mathrm{xor}}$, while at $w = 3$, $\Phi_{\mathrm{xor}}(1) = 3$, $\Phi_{\mathrm{add}}(3) \equiv 1$, $\Phi_{\mathrm{xor}}^{-1}(1) = 7$, and $\Phi_{\mathrm{add}}^{-1}(7) \equiv 21 \equiv 5 \pmod 8$. In~(3), the six variables $w_{ij}$ ($0 \le i < j \le 3$) cancel in $+1/-1$ pairs in $(\delta^2\delta^1 w)_{0123}$; $2a + 2b = 2(a+b)$ kills $\partial(2a,2b)$; $e s_1 + (1-e)s_2$ restricts at $e \in \{1,0\}$ to $s_1, s_2$; and $x + (x \bmod 2)$ is even for all $x \in \mathbb{Z}$.
+\end{proof}
+
+% ============================================================================
+\section{Rosati Positivity and the Uniqueness of Unit Curvature}
+% ============================================================================
+
+Consider the Tannakian group extension $1 \to \mathcal{G}_{\mathrm{mot}}^{\circ} \to \mathcal{G}_{\mathrm{mot}}^{\mathbb{A}} \xrightarrow{\pi_0} \Gamma_{\mathbb{Q}} \to 1$ \cite{SR72,DM82,Kru28} together with the polystable slope-zero reduction $1 \to \mathcal{U}_{\mathrm{mix}} \to \mathcal{G}_{\mathrm{MM}} \xrightarrow{\pi_{\mathrm{pure}}} \mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}} \to 1$ \cite{Del89,Jan92}:
+\begin{equation}
+\label{eq:galois-filtration}
+\begin{tikzpicture}[baseline=(current bounding box.center), >=Classical TikZ Rightarrow, line width=0.55pt]
+  \node (hL)  at (-1.4, 0)    {$1$};
+  \node (U)   at (0.4,  0)    {$\mathcal{U}_{\mathrm{mix}}$};
+  \node (GMM) at (3.7,  0)    {$\mathcal{G}_{\mathrm{MM}}$};
+  \node (GP)  at (7.4,  0)    {$\mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}}$};
+  \node (hR)  at (9.5,  0)    {$1$};
+
+  \node (vT)  at (7.4,  2.85) {$1$};
+  \node (D)   at (7.4,  1.75) {$D^* = [\mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}}, \mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}}]$};
+  \node (Gab) at (7.4, -1.75) {$\mathcal{G}_{\mathrm{mot}}^{\mathrm{ab}} \cong \mathbb{G}_m \times \widehat{\mathbb{Z}}^\times$};
+  \node (vB)  at (7.4, -2.85) {$1$};
+
+  \draw[->]               (hL)  -- (U);
+  \draw[{Hooks[right]}->] (U)   -- node[above] {\scriptsize unipotent $\Ext^1$} (GMM);
+  \draw[->>]              (GMM) -- node[above] {\small $\pi_{\mathrm{pure}}$} node[below] {\scriptsize $\mathbb{R}_\infty\text{ seal}$} (GP);
+  \draw[->]               (GP)  -- (hR);
+
+  \draw[->]               (vT)  -- (D);
+  \draw[{Hooks[right]}->] (D)   -- node[left=2pt] {\small $\iota_{\mathrm{core}}$} node[right=4pt] {\scriptsize unique core ($\supset A_5,\;\exists!\,\kappa_\infty = 1$)} (GP);
+  \draw[->>]              (GP)  -- node[left=2pt] {\small $\pi_{\mathrm{ab}}$} node[right=4pt] {\scriptsize abelian quotient ($\kappa_\infty = 0$)} (Gab);
+  \draw[->]               (Gab) -- (vB);
+\end{tikzpicture}
+\end{equation}
+
+\begin{remark}[Normalized Curvature $\kappa \in \{0, 1\}$ vs.\ Multiplicative Identity $1_G$]
+\label{rem:curvature-normalization}
+In multiplicative group notation the neutral element is $1_G$ ($[g,h] = 1_G$ when flat), whereas in additive differential, cohomological, and renormalization geometry \cite{AS53,Ful98} flatness is $\kappa = 0$ and the quantized unit non-flat invariant is $\kappa = 1$. Passing from the multi-factor Lie $2$-form $\Omega \in \Omega^2(\mathfrak{g}_{\mathrm{mot}}^{\mathrm{pure}})$ to canonical normalized invariants---(i) first Chern degree $\deg c_1$ on $\mathbb{P}^1 = \mathbb{A}^1 \cup \{\Omega_\infty\}$ (matching $\frac{1}{2\pi}\int_{S^2} \Omega_{\mathrm{FS}} = 1$ on $\mathrm{SU}(2)/\mathrm{U}(1) \cong \mathbb{P}^1$), and (ii) asymptotic derived-series survival $\kappa_\infty \in \{0, 1\}$---yields both $\kappa = 1$ and strict uniqueness ($\exists!$).
+\end{remark}
+
+\begin{theorem}[Polarized Radical Elimination, Existence, and Strict Uniqueness ($\exists!$) of the $\kappa = 1$ Object]
+\label{thm:unique-unit-curvature}
+Let $\Gamma_{\mathrm{arith}} := \langle g, h \rangle \le A_5$ be generated by $g = (0\;1\;3)$ and $h = (0\;4\;2)$ on $\{0,1,2,3,4\}$.
+\begin{enumerate}
+  \item \emph{Transfer Dichotomy and $\mathbb{R}_\infty$-Radical Elimination:} $\gamma := [g,h] = g h g^{-1} h^{-1} = (0\;1\;4) \neq \id$, yet $\phi(\gamma) = \id$ for \emph{every} homomorphism $\phi : \Gamma_{\mathrm{arith}} \to \Gal(\mathbb{C}/\mathbb{R}) \cong \mathbb{Z}/2\mathbb{Z}$, and over $\mathbb{F}_2^2$ the unpolarized trace $b_0^2 \oplus b_1^2$ admits the isotropic vector $(1,1) \neq (0,0)$. Conversely, on any $*$-algebra $(\mathcal{A}, \dagger)$ with bilinear trace satisfying $\|f\|_\infty^2 := \tr(f\, f^\dagger) > 0$ for $f \neq 0$, one has $\rad(\tr) := \{f \in \mathcal{A} : \forall g \in \mathcal{A},\; \tr(f g) = 0\} = \{0\}$, $f = 0 \Rightarrow f \equiv 0 \pmod p$ uniformly for all primes $p$, and $\mathcal{T}_{\mathrm{comp}}(w,\sigma) := (w, \sigma, \chi_\infty(\sigma))$ embeds $K_{\mathbb{R}} \times \Gamma_{\mathrm{arith}}$ faithfully into $\Aut_\infty(B\mathcal{G}_{\mathrm{mot}}^{\mathbb{A}})$.
+  \item \emph{Mixed $(\varphi, N)$-Shear Elimination and Ambrose--Singer Existence \cite{AS53}:} In $\mathrm{Aff}_1(\mathbb{N}) = \{(a, u) : x \mapsto ax + u\}$, $\varphi_p = (p, 0)$ and $N = (1, 1) \in \mathcal{U}_{\mathrm{mix}}$ satisfy $\varphi_p N = (p, p) \neq (p, 1) = N \varphi_p$ for $p \ge 2$, while $\pi_{\mathrm{pure}}(a, u) = (a, 0)$ annihilates this shear. On $\mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}}$, $\pi_{\mathrm{ab}}([g,h]) = 1_{\mathrm{ab}}$ identically, and $\exists\, g, h,\; [g,h] \neq 1 \iff [\mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}}, \mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}}] \neq \{1\}$, constructively witnessed by $\gamma = (0\;1\;4) \neq \id$.
+  \item \emph{Chow--Chern Localization and Unique ($\exists!$) Unit-Curvature Bundle \cite{Ful98}:} Along the localization sequence on $\mathbb{P}^1 = \mathbb{A}^1 \cup \{\Omega_\infty\}$,
+  \[
+    \mathbb{Z}\cdot[\Omega_\infty] \xrightarrow{\;\sim\;} \CH^1(\mathbb{P}^1) \xrightarrow{\;j^*\;} \CH^1(\mathbb{A}^1) \longrightarrow 0,
+  \]
+  $\deg(\mathrm{div}\,T^k) = 0$, open pullback $j^* : \CH^1(\mathbb{P}^1) \to \CH^1(\mathbb{A}^1) = \{0\}$ vanishes identically, and $\mathcal{O}_{\mathbb{P}^1}(1) = \mathcal{O}([\Omega_\infty])$ is the \emph{unique} ($\exists!$) class in $\Pic(\mathbb{P}^1) \cong \mathbb{Z}$ with $\deg c_1(\mathcal{L}) = 1$.
+  \item \emph{Self-Reproducing Unit Curvature ($\kappa_t = 1$) and Strict Uniqueness ($\exists!\,D^*$):} With $c_1 := (0\;1\;3\;2\;4) \in A_5$ and $c_2 := (1\;4\;2) \in A_5$, the binary commutator tree $T_0(u) := u\gamma u^{-1}$, $T_{t+1}(u) := [T_t(u c_1), T_t(u c_2)]$ satisfies $T_t(\id) = \gamma \neq \id$ ($\kappa_t = 1$) for \emph{all} $t \in \mathbb{N}$. Moreover, in \emph{any} group $G$, any two normal subgroups $D_1^*, D_2^* \trianglelefteq G$ that are perfect ($\kappa_\infty(D_i^*) = 1$) with solvable quotients $G/D_i^*$ ($\kappa_\infty(G/D_i^*) = 0$ at height $t_i$) coincide elementwise ($D_1^* = D_2^*$); likewise, any two terminal poles $\Omega_1, \Omega_2$ are isomorphic via a \emph{unique} isomorphism.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $g(h(g^{-1}(h^{-1}(0,1,2,3,4)))) = (1,4,2,3,0)$, while $\phi([g,h]) = \phi(g)^2\phi(h)^2 = \id$ in $\mathbb{Z}/2\mathbb{Z}$ and $1^2 \oplus 1^2 = 0$ in $\mathbb{F}_2$. If $f \in \rad(\tr)$, testing at $g := f^\dagger \in \mathcal{A}$ gives $\|f\|_\infty^2 = \tr(f\, f^\dagger) = 0 \Rightarrow f = 0$; projecting $\mathcal{T}_{\mathrm{comp}}$ onto its first two factors proves injectivity. Part~(2) follows from $(p,0)(1,1) = (p,p) \neq (p,1) = (1,1)(p,0)$ and $\bar{g}\bar{h}\bar{g}^{-1}\bar{h}^{-1} = 1_{\mathrm{ab}}$. Part~(3) follows from $\mathrm{div}(T - t_i) = [t_i] - [\Omega_\infty]$, sweeping affine divisors into $\mathbb{Z}\cdot[\Omega_\infty]$ so $\deg c_1 : \Pic(\mathbb{P}^1) \xrightarrow{\sim} \mathbb{Z}$ has unique degree-$1$ generator $[\mathcal{O}_{\mathbb{P}^1}(1)]$. For~(4), $c_1\gamma c_1^{-1} = g$ and $c_2\gamma c_2^{-1} = h$ give $T_{t+1}(u) = u[g,h]u^{-1} = u\gamma u^{-1}$ by induction; if $x \in D_1^*$, writing $x = \mathrm{eval}_G(\tau)$ of height $t_2$ yields $\pi_2(x) = \mathrm{eval}_{Q_2}(\pi_2(\tau)) = e_{Q_2} \Rightarrow x \in D_2^*$, and symmetry gives $D_1^* = D_2^*$.
+\end{proof}

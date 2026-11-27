@@ -1,0 +1,52 @@
+% ============================================================================
+\section{Curvature Pullback and Radical-Free Crystal Summands}
+% ============================================================================
+
+Within the representation category $\Rep(\mathcal{G}_{\mathrm{mot}}^{\mathrm{pure}})$ \cite{DM82,SR72}, every finite-dimensional object is cut out of high-order tensor powers $V_1^{\otimes d}$ of a fundamental $2$-dimensional core $V_1$ (carrying the rank-$1$ $\mathfrak{sl}_2 / \mathfrak{su}(2)$ curvature triple $[L_1, \Lambda_1] = H_1$, $\Lambda_1 = L_1^\dagger$) by a self-adjoint idempotent $p = p^2 = p^\dagger$:
+\begin{equation}
+\label{eq:d-ge-3-pullback-diagram}
+\begin{tikzpicture}[baseline=(current bounding box.center), >=Classical TikZ Rightarrow, line width=0.55pt]
+  \node (V1) at (0,   1.9) {$V_1\;\;(d = 1)$};
+  \node (Vd) at (4.8, 1.9) {$\Sym^d V_1 \subseteq V_1^{\otimes d}$};
+  \node (Mp) at (9.8, 1.9) {$M_p = \im(p)\;\;(d \ge 3)$};
+
+  \node (T1) at (0,   0)   {$(L_1,\, \Lambda_1 = L_1^\dagger,\, H_1)$};
+  \node (Td) at (4.8, 0)   {$(L_d,\, \Lambda_d = L_d^\dagger,\, H_d)$};
+  \node (Tp) at (9.8, 0)   {$(L_p,\, \Lambda_p = L_p^\dagger,\, H_p)$};
+
+  \draw[->]  (V1) -- node[above] {\small $\Delta^{(d)}$} (Vd);
+  \draw[->>] (Vd) -- node[above] {\small $p^2 = p = p^\dagger$} (Mp);
+
+  \draw[->]  (T1) -- node[below] {\small $\Delta_*^{(d)}$} (Td);
+  \draw[->>] (Td) -- node[below] {\small $p\,(-)\,p$} (Tp);
+
+  \draw[->] (V1) -- node[left]  {\scriptsize $[L_1,\Lambda_1]=H_1$} (T1);
+  \draw[->] (Vd) -- node[right] {\scriptsize $[L_d,\Lambda_d]=H_d$} (Td);
+  \draw[->] (Mp) -- node[right] {\scriptsize $[L_p,\Lambda_p]=H_p,\;\rad = \{0\}$} (Tp);
+\end{tikzpicture}
+\end{equation}
+
+\begin{theorem}[Curvature Necessity/Uniqueness for $\Lambda$, Tensor Pullback, and Radical-Free Summands]
+\label{thm:d-ge-3-pullback}
+Let $(\mathcal{A}, +, -, \cdot, 0, \dagger)$ be any non-commutative $*$-algebra with Lie commutator $[x,y] := xy - yx$.
+\begin{enumerate}
+  \item \emph{Curvature Necessity and Metric Uniqueness of $\Lambda$:} Given any non-zero grading element $H \neq 0$ (e.g.\ $H|_{V^0} = -d\cdot\id \neq 0$ for $d \ge 1$), if $\mathcal{A}$ is flat ($\forall x,y \in \mathcal{A},\; [x,y] = 0$), then \emph{no} $\Lambda \in \mathcal{A}$ can satisfy $[L, \Lambda] = H$; concretely on the $4$-dimensional $d = 3$ crystal $V^0 \oplus V^2 \oplus V^4 \oplus V^6$ with $L_3(a_0,a_2,a_4,a_6) = (0, 3a_0, 2a_2, a_4)$, one has $L_3^3(e_0) = 6 e_6 \neq 0$ and $(\Lambda_3 L_3)(e_0)_{V^0} = 3$, whereas every operator $M$ commuting with $L_3$ satisfies $(M L_3(e_0))_{V^0} = 0 \neq 3$. Conversely, under any faithful $\mathbb{R}_\infty$ pairing $\langle -, - \rangle_\infty$, at most one operator $\Lambda$ satisfies $\langle L v, w \rangle_\infty = \langle v, \Lambda w \rangle_\infty$, realized canonically by $\Lambda := L^\dagger$.
+  \item \emph{Exact Symmetric Tensor Pullback Across All Degrees $d = k + m$:} On $\Sym^d(V_1) = \bigoplus_{k=0}^d V^{2k}$ ($d = k + m \in \mathbb{N}$, including all $d \ge 3$) with integer factorial metric weights $w_{k,m} := k!\,m! > 0$, $L_d(v_k) = (d - k)v_{k+1}$, and $\Lambda_d(v_k) = k v_{k-1}$, one has exact integer adjointness $(m + 1) w_{k+1,m} = (k + 1) w_{k,m+1}$ ($L_d^\dagger = \Lambda_d$) and the $\mathfrak{sl}_2$ curvature law
+  \[
+    k(m + 1) + m = m(k + 1) + k, \qquad \text{i.e.}\quad
+    [L_d, \Lambda_d]\big|_{V^{2k}} = (k - m)\,\id = (2k - d)\,\id = H_d.
+  \]
+  \item \emph{Self-Adjoint Idempotent Pullback to Cut-Out Summands:} Suppose $(L, \Lambda, H) \in \mathcal{A}^3$ satisfies $L^\dagger = \Lambda$ and $[L, \Lambda] = H$, and let $p \in \mathcal{A}$ be \emph{any} self-adjoint idempotent ($p^2 = p$, $p^\dagger = p$) commuting with $L$ ($p\, L = L\, p$). Then $\Lambda$ \emph{automatically} commutes with $p$ ($\Lambda\, p = p\, \Lambda$), and the compressed triple $(L_p, \Lambda_p, H_p) := (p\, L\, p,\; p\, \Lambda\, p,\; p\, H\, p)$ on $M_p = p\,\mathcal{A}\,p$ satisfies $L_p^\dagger = \Lambda_p$ and $[L_p, \Lambda_p] = H_p$.
+  \item \emph{Complete Radical Vanishing on Every Cut-Out Summand:} Equip $\mathcal{A}$ with a positive-definite $\mathbb{R}_\infty$ trace ($\tr(x\, x^\dagger) = 0 \Rightarrow x = 0$). For \emph{every} self-adjoint projector $p^\dagger = p$ and \emph{every} $f \in p\,\mathcal{A}\,p$ ($p\, f\, p = f$) satisfying $\forall g \in p\,\mathcal{A}\,p,\; \tr(f g) = 0$, one has $f = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), if $[x,y] = 0$ identically, $[L, \Lambda] = H$ forces $H = 0$, a contradiction; on $V^*(X_3)$, $M(L_3 e_0) = L_3(M e_0)$ has $V^0$-coordinate $0 \neq 3$ by definition of $L_3$. If $\langle Lv, w \rangle_\infty = \langle v, \Lambda_i w \rangle_\infty$ ($i = 1,2$), faithfulness of $\langle -, - \rangle_\infty$ forces $\Lambda_1 w = \Lambda_2 w$.
+
+For~(2), $(m+1)(k+1)!\,m! = (k+1)!\,(m+1)! = (k+1)\,k!\,(m+1)!$, and $k(m+1) + m = km + k + m = m(k+1) + k$.
+
+For~(3), applying the anti-automorphism $\dagger$ to $p\, L = L\, p$ gives $\Lambda\, p = L^\dagger p^\dagger = (p\, L)^\dagger = (L\, p)^\dagger = p^\dagger L^\dagger = p\, \Lambda$, whence $(p\, L\, p)^\dagger = p^\dagger L^\dagger p^\dagger = p\, \Lambda\, p = \Lambda_p$. Using $p\, L\, p = p^2 L = p\, L$ and $p\, \Lambda\, p = p^2 \Lambda = p\, \Lambda$, we obtain $L_p \Lambda_p = (p\, L)(p\, \Lambda) = (p\, L)(\Lambda\, p) = p(L \Lambda)p$ and $\Lambda_p L_p = (p\, \Lambda)(p\, L) = (p\, \Lambda)(L\, p) = p(\Lambda L)p$, so $[L_p, \Lambda_p] = p(L\Lambda - \Lambda L)p = p\, H\, p = H_p$.
+
+For~(4), since $p\, f\, p = f$ and $p^\dagger = p$, taking adjoints gives $f^\dagger = (p\, f\, p)^\dagger = p^\dagger f^\dagger p^\dagger = p\, f^\dagger p \in p\,\mathcal{A}\,p$. Testing $\forall g \in p\,\mathcal{A}\,p,\; \tr(f g) = 0$ at $g := f^\dagger \in p\,\mathcal{A}\,p$ yields $\tr(f\, f^\dagger) = 0$, whence $\mathbb{R}_\infty$-positivity forces $f = 0$.
+\end{proof}
